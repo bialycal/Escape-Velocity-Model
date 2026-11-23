@@ -1,37 +1,43 @@
 # Escape Velocity Simulation
 
-![Ilustración del razonamiento de Isaac Newton](images/ilustracion.webp)
+![Newton's cannonball illustration](images/ilustracion.webp)
 
-This project aims to model and simulate the escape velocity of an object under the gravitational field of a celestial body using Newton's law of universal gravitation.  
-The simulation explores how factors such as the mass and radius of the celestial body, as well as the object's initial velocity, affect its ability to escape the gravitational field.
+This project simulates the launch of a hypothetical rocket from Earth to study the conditions required to escape its gravitational field. The model is based on Newton's laws and is developed in four stages.
 
 ## Mathematical Model
 
-The escape velocity is given by:
+The theoretical escape velocity is:
 
 $$
-v_e = \sqrt{\frac{2GM}{r}}
+v_e = \sqrt{\frac{2GM}{R+h}}
 $$
 
-Where:
+The rocket's vertical motion is described by:
 
-- $v_e$ is the escape velocity (m/s)
-- $G$ is the gravitational constant ($6.67430 \times 10^{-11}\ \text{m}^3\text{kg}^{-1}\text{s}^{-2}$)
-- $M$ is the mass of the celestial body (kg)
-- $r$ is the distance from the center of the celestial body (m)
+$$
+\frac{dh}{dt}=v, \qquad
+\frac{dv}{dt}=\frac{T-D}{m}-\frac{GM}{(R+h)^2}, \qquad
+\frac{dm}{dt}=-\dot m_f
+$$
 
-## Objectives
+Here, $h$ is altitude, $v$ is velocity, $m$ is rocket mass, $T$ is thrust, $D$ is signed atmospheric drag, and $\dot m_f$ is fuel consumption rate. $G$, $M$, and $R$ denote the gravitational constant, Earth's mass, and Earth's radius.
 
-- Implement a mathematical model of escape velocity
-- Simulate the motion of an object under the influence of gravity
-- Analyze the effect of different initial velocities
-- Compare the results for different celestial bodies
+## Simulation Stages
 
-## Expected Results
+1. **Ideal:** gravity only, with an initial launch velocity.
+2. **Propulsion:** thrust and decreasing mass due to fuel consumption.
+3. **Atmospheric drag:** air resistance and altitude-dependent density.
+4. **Atmospheric winds:** two-dimensional motion with wind effects.
 
-The simulation is expected to produce visualizations showing the relationship between initial velocity, altitude, and the object's motion, allowing us to identify the conditions required for an object to escape a celestial body's gravitational field
+## Numerical Method: RK45
 
-## Academic Context
+The differential equations are solved using **Runge–Kutta 4(5)** (`scipy.integrate.solve_ivp`). RK45 evaluates the equations at intermediate points, compares fourth- and fifth-order estimates to control numerical error, and automatically adjusts the time step.
 
-This project was developed for an undergraduate Modeling and Simulation
+The simulation compares altitude, velocity, fuel consumption, and whether the rocket reaches an escape trajectory.
+
+## Tools
+
+Python, NumPy, SciPy, and Matplotlib.
+
+*Undergraduate Modeling and Simulation project.*
 
