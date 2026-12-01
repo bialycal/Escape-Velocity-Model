@@ -1,61 +1,77 @@
 import numpy as np
 import matplotlib.pyplot as plt
+from scipy.integrate import solve_ivp
 
-# Constantes
-G = 6.67430e-11 #Constante gravitacional
-M = 5.972e24 #Masa de la Tierra en kg
-R = 6.371e6 #Radio de la Tierra en metros (estamos lanzando un objeto desde el nivel del mar)
+#-----CASO 1------
+#AQUÍ NO SE CONSIDERA MOTOR, ATMÓSFERA NI COMBUSTIBLE
+#SÓLO LA GRAVEDAD Y UNA SOLA VELOCIDAD INICIAL
+#La velocidad de escape es raíz de ((2 * G * M) / (R * h))
+G = 6.67430e-11
+M = 5.972e24
+R = 6.371e6
+tiempo = 300_000 #segundos
 
-# Condiciones iniciales
-h = 0 #Altura inicial en metros
-v = 11200 #Velocidad inicial (m/s)
-dt = 1 #Paso de tiempo (s)
-tiempo_max = 20000 #Tiempo máximo (s)(aprox 333 minutos, o sea 5 horas y cachito)
+H0 = 0.0
+velocidades_iniciales = [8000, 9500, 10500, 11000, 11200, 12000] #están en m/s
 
-tiempos = []
-alturas = []
-velocidades = []
+#-------SISTEMA DE ECUACIONES DIFERENCIALES----------
+def modelo(t, estado): 
+    h, v = estado
+    dh_dt = v
+    dv_dt = -(G * M) / (R + h)**2
+    return [dh_dt, dv_dt]
 
-#Usaremos el método de Euler
-for t in np.arange(0, tiempo_max, dt):
+#DETECTAR SI EL COHETE REGRESA A LA SUPERFICIE
+def altitud(t, estado):
+    return estado[0]
 
-    #Guardar resultados
-    tiempos.append(t)
-    alturas.append(h / 1000)
-    velocidades.append(v / 1000)
+altitud.terminal = True
+altitud.direction = -1
 
-    #Aceleración gravitacional
-    a = -G * M / (R + h)**2
+v_escape = np.sqrt(2 * G * M / (R + H0))
 
-    #Actualizar posición y velocidad
-    h = h + v * dt
-    v = v + a * dt
+plt.figure(figsize=(10, 6))
 
-    #Detener si regresa a la Tierra
-    if h < 0:
-        break
+#Variar las condiciones iniciales
+for v0 in velocidades_iniciales:
+    sol = solve_ivp(
+        modelo,
+        (0, tiempo),
+        [H0, v0],
+        method="RK45",
+        events=altitud,
+        rtol=1e-8,
+        atol=[1e-3, 1e-6],
+        max_step=120
+    )
 
-#Velocidad de escape teórica
-v_escape = np.sqrt(2 * G * M / R)
+    t = sol.t
+    h = np.maximum(sol.y[0], 0)
 
-print("Velocidad de escape:", round(v_escape / 1000, 2), "km/s")
-print("Altura final:", round(h / 1000, 2), "km")
+    # Determinar si el cohete escapa
+    if v0 >= v_escape:
+        color = "green"
+        estilo = "-"
+    else:
+        color = "red"
+        estilo = "--"
 
-# Graficar
-plt.figure(figsize=(10, 4))
-plt.plot(tiempos, alturas)
-plt.xlabel("Tiempo (s)")
-plt.ylabel("Altura (km)")
-plt.title("Altura del cohete")
-plt.grid()
-plt.show()
+    #Esto es para graficar tiempo en horas y altitud en kilómetros
+    plt.plot(t / 3600, h / 1000,
+             color=color, linestyle=estilo)
 
-plt.figure(figsize=(10, 4))
-plt.plot(tiempos, velocidades)
-plt.xlabel("Tiempo (s)")
-plt.ylabel("Velocidad (km/s)")
-plt.title("Velocidad del cohete")
-plt.grid()
+#Configuración de la gráfica
+plt.xlabel("Tiempo (horas)")
+plt.ylabel("Altitud (km)")
+plt.title("Caso ideal: gravedad terrestre")
+
+plt.xscale("symlog", linthresh=0.03)
+plt.yscale("symlog", linthresh=100)
+
+plt.xlim(left=0)
+plt.ylim(bottom=0)
+plt.grid(True, alpha=0.25)
+plt.tight_layout()
 plt.show()
 
 #La luna está a 384000 km de la Tierra (363300 en el perigeo y a 405500 en el apogeo)
