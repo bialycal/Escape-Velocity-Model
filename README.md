@@ -119,9 +119,9 @@ These results apply to the simplified hypothetical rocket and atmosphere, not to
 5. Run each model individually from the project directory:
 
    ```bash
-   python 01_caso_ideal.py
-   python 02_propulsion.py
-   python 03_resistencia_aire.py
+   python modelo1.py
+   python modelo2.py
+   python modelo3.py
    ```
 
    If your system uses `python3` instead of `python`, replace the command accordingly.
