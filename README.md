@@ -86,6 +86,10 @@ Escape is assessed for outward motion after thrust has ended and atmospheric dra
 
 The numerical results agree with the theoretical escape velocity. Velocities below 11.186 km/s produce gravitationally bound trajectories, while the two higher velocities allow escape.
 
+![Model 1 results: altitude over time for different initial velocities](images/20mod1.png)
+
+*Figure 1. Ideal model: comparison of trajectories under gravity alone.*
+
 ### Models 2 and 3: Propulsion and Atmospheric Drag
 
 | Initial fuel mass (kg) | Propulsion | Atmospheric drag |
@@ -96,6 +100,20 @@ The numerical results agree with the theoretical escape velocity. Velocities bel
 | 125,000 | Escapes | Does not escape |
 | 140,000 | Escapes | Escapes |
 | 160,000 | Escapes | Escapes |
+
+#### Model 2: Propulsion and Fuel Consumption
+
+![Model 2 results: altitude over time for different initial fuel masses](images/20mod2.png)
+
+*Figure 2. Rocket trajectories with thrust and fuel consumption, without atmospheric drag.*
+
+#### Model 3: Atmospheric Drag
+
+![Model 3 results: altitude over time with atmospheric drag](images/20mod3.png)
+
+*Figure 3. Rocket trajectories with thrust, fuel consumption, and atmospheric drag.*
+
+#### Comparison
 
 The most relevant result is obtained with **125,000 kg of fuel**: the rocket escapes without atmospheric drag but fails to escape when air resistance is included. Drag reduces the mechanical energy available for escape.
 
@@ -119,9 +137,9 @@ These results apply to the simplified hypothetical rocket and atmosphere, not to
 5. Run each model individually from the project directory:
 
    ```bash
-   python modelo1.py
-   python modelo2.py
-   python modelo3.py
+   python 01_caso_ideal.py
+   python 02_propulsion.py
+   python 03_resistencia_aire.py
    ```
 
    If your system uses `python3` instead of `python`, replace the command accordingly.
@@ -131,5 +149,6 @@ The programs display the simulation plots. If using Jupyter Notebook, run the im
 ---
 
 *Undergraduate Modeling and Simulation project.*
+
 
 
