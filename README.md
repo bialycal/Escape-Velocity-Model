@@ -146,6 +146,17 @@ These results apply to the simplified hypothetical rocket and atmosphere, not to
 
 The programs display the simulation plots. If using Jupyter Notebook, run the imports and model definitions first, then execute the entire plotting block (from `plt.figure()` to `plt.show()`) in the same cell.
 
+## Use of Artificial Intelligence
+
+OpenAI's ChatGPT was used as a support tool during the development of this project, particularly for:
+
+- Understanding the physical principles and differential equations.
+- Developing and debugging the Python code
+- Understanding the implementation of the RK45 numerical method.
+- Improving data visualization.
+
+AI-generated suggestions were reviewed and adapted throughout the development process. The author is responsible for the final implementation, the interpretation of the results, and the conclusions of the project.
+
 ---
 
 *Undergraduate Modeling and Simulation project.*
